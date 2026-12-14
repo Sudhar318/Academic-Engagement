@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Learner Performance Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Login Page -->
+  <section id="loginPage" class="auth-page">
+    <h2>Login</h2>
+    <input type="text" id="loginUsername" placeholder="Username" />
+    <input type="password" id="loginPassword" placeholder="Password" />
+    <button onclick="login()">Login</button>
+    <p>Don't have an account? <span onclick="showRegister()">Register here</span></p>
+  </section>
+
+  <!-- Registration Page -->
+  <section id="registerPage" class="auth-page" style="display:none;">
+    <h2>Register</h2>
+    <input type="text" id="registerUsername" placeholder="Create Username" />
+    <input type="password" id="registerPassword" placeholder="Create Password" />
+    <button onclick="register()">Register</button>
+    <p>Already have an account? <span onclick="showLogin()">Login here</span></p>
+  </section>
+
+  <!-- Main Dashboard -->
+  <div id="mainDashboard" style="display:none;">
+    <header>
+      <h1>Student Performance Dashboard</h1>
+      <button id="logoutBtn" onclick="logout()">Logout</button>
+    </header>
+
+    <main class="container">
+      <aside class="sidebar">
+        <h3>Select a Student</h3>
+        <ul id="studentList">
+          <li onclick="showStudent('Alice')">Alice</li>
+          <li onclick="showStudent('Bob')">Bob</li>
+          <li onclick="showStudent('Charlie')">Charlie</li>
+          <li onclick="showStudent('Diana')">Diana</li>
+          <li onclick="showStudent('Ethan')">Ethan</li>
+        </ul>
+      </aside>
+
+      <section class="report-section">
+        <h2 id="studentName">Select a student</h2>
+
+        <div class="chart-box">
+          <h3>Attendance & Class Participation Monitoring</h3>
+          <canvas id="performanceChart"></canvas>
+        </div>
+
+        <div id="detailsBox">
+          <h3>Academic Performance</h3>
+          <ul id="academicList"></ul>
+
+          <h3>Co-curricular Activities</h3>
+          <ul id="cocurricularList"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Learner Dashboard</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

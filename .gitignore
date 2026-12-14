@@ -1,0 +1,21 @@
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and generated output
+node_modules/
+__pycache__/
+*.py[cod]
+*.class
+build/
+dist/
+
+# Editor and IDE settings
+.vscode/
+.idea/
+
+# Operating system files and logs
+.DS_Store
+Thumbs.db
+*.log
